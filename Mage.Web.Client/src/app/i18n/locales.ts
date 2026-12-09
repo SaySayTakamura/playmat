@@ -17,6 +17,7 @@ import type { Message } from './translate';
 export const LOCALES = [
   { code: 'en', name: 'English' },
   { code: 'es', name: 'Español' },
+  { code: 'ptbr', name: 'Brazilian Portuguese' },
 ] as const;
 
 export type Locale = (typeof LOCALES)[number]['code'];
