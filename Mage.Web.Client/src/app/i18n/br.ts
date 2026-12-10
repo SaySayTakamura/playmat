@@ -5,7 +5,7 @@ import type { Catalog } from './locales';
  * biblioteca, cementerio, maná, hechizo, criatura, pila, ronda, sobre. Loaded as its own chunk when the language is
  * Spanish. Card names, rules text and server messages stay in English.
  */
-const ptbr: Catalog = {
+const br: Catalog = {
   // match keyboard help
   'match.engine.rust': 'Motor Rust',
   'match.engine.beta': 'Beta',
@@ -2775,4 +2775,4 @@ const ptbr: Catalog = {
 
 
 
-export default ptbr;
+export default br;

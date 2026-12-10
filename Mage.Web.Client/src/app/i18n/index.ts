@@ -14,7 +14,7 @@ const english: Messages = { ...core };
 /** Translations load on demand, one chunk per language. */
 const LOADERS: Record<Exclude<Locale, 'en'>, () => Promise<{ default: Catalog }>> = {
   es: () => import('./es'),
-  ptbr: () => import('./ptbr'),
+  br: () => import('./br'),
 };
 
 const warned = new Set<string>();

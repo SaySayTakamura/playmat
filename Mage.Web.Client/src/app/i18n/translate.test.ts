@@ -16,6 +16,14 @@ describe('createTranslator', () => {
     expect(t('only')).toBe('Only in English');
   });
 
+  //Remove if this causes any error
+  describe('createTranslator', () => {
+  test('reads the language, falling back to English per key', () => {
+    const t = createTranslator({ locale: 'br', messages: { greeting: 'Olá, {name}' }, fallback: english });
+    expect(t('greeting', { name: 'Ana' })).toBe('Olá, Ana');
+    expect(t('only')).toBe('Only in English');
+  });
+
   test('shows the key and reports it when no catalog has it', () => {
     const onMissing = vi.fn();
     const t = createTranslator({ locale: 'en', messages: {}, fallback: english, onMissing });
@@ -39,11 +47,17 @@ describe('createTranslator', () => {
     expect(es('cards', { count: 2 })).toBe('2 cartas');
     // Spanish has a "many" form for large round numbers; a catalog without it uses "other"
     expect(es('cards', { count: 1_000_000 })).toBe('1.000.000 cartas');
+    const br = createTranslator({ locale: 'br', messages: { cards: { one: '{count} carta', other: '{count} cartas' } }, fallback: english });
+    expect(br('cards', { count: 1 })).toBe('1 carta');
+    expect(br('cards', { count: 2 })).toBe('2 cartas');
+    // Spanish has a "many" form for large round numbers; a catalog without it uses "other"
+    expect(br('cards', { count: 1_000_000 })).toBe('1.000.000 cartas');
   });
 
   test('writes numbers the language way', () => {
     expect(createTranslator({ locale: 'en', messages: {}, fallback: english })('life', { count: 12345 })).toBe('12,345 life');
     expect(createTranslator({ locale: 'es', messages: {}, fallback: english })('life', { count: 12345 })).toBe('12.345 life');
+    expect(createTranslator({ locale: 'br', messages: {}, fallback: english })('life', { count: 12345 })).toBe('12.345 life');
   });
 });
 

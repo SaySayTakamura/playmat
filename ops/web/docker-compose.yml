@@ -21,7 +21,7 @@ services:
     image: ghcr.io/arcanite24/playmat-server:master
     env_file:
       - ./.env
-    environment:
+    #environment:
       #XMAGE_ALLOWED_ORIGINS: ${XMAGE_ALLOWED_ORIGINS:-https://${DOMAIN:?set DOMAIN}}
       #XMAGE_MEMORY: ${XMAGE_MEMORY:-}
       #XMAGE_EXIT_ON_OOM: ${XMAGE_EXIT_ON_OOM:-}
@@ -170,7 +170,7 @@ services:
     image: ghcr.io/arcanite24/playmat-web:master
     env_file:
       - ./.env
-    environment:
+    #environment:
       #DOMAIN: ${DOMAIN:?set DOMAIN}
       # https: Caddy owns 80/443 and the certificates. external: plain HTTP on container port 80 behind a proxy on the
       # same Docker network (docker-compose.proxy.yml). external-host: plain HTTP on HTTP_PORT behind a proxy on another
@@ -229,7 +229,7 @@ services:
     image: nginx:1.30.5-alpine
     env_file:
       - ./.env
-    environment:
+    #environment:
       #IMGCACHE_IMAGES_MAX_SIZE: ${IMGCACHE_IMAGES_MAX_SIZE:-20g}
       #IMGCACHE_API_MAX_SIZE: ${IMGCACHE_API_MAX_SIZE:-1g}
       #IMGCACHE_API_RATE: ${IMGCACHE_API_RATE:-10r/s}
@@ -263,7 +263,7 @@ services:
     entrypoint: ["xmage-backup"]
     command: ["daemon"]
     init: true
-    environment:
+    #environment:
       #BACKUP_AT: ${BACKUP_AT:-03:30}
       #BACKUP_KEEP: ${BACKUP_KEEP:-14}
       #BACKUP_MIN_FREE_MB: ${BACKUP_MIN_FREE_MB:-1024}
